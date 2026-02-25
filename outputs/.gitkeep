@@ -1,0 +1,11 @@
+# TraffIQ Outputs Directory
+
+This folder contains CSV reports generated from traffic video analysis.
+
+Each report includes:
+- Lane-wise vehicle counts
+- Average speeds per lane
+- Congestion levels
+- Timestamp in filename
+
+Reports are named: `traffiq_report_<timestamp>.csv`

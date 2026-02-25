@@ -1,0 +1,11 @@
+# TraffIQ Uploads Directory
+
+This folder stores uploaded traffic videos for analysis.
+
+Supported formats:
+- MP4
+- AVI
+- MOV
+- MKV
+
+Note: Large video files are automatically ignored by .gitignore

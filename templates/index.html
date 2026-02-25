@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TraffIQ - AI-Powered Smart Traffic Analytics Dashboard">
+    <title>TraffIQ – Smart Traffic Analytics Dashboard</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚦</text></svg>">
+
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>🚦 TraffIQ</h1>
+        <p class="subtitle">AI-Powered Smart Traffic Analytics Dashboard</p>
+    </header>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Upload Section -->
+        <div class="upload-box">
+            <h2>📹 Upload Traffic Video</h2>
+            <form action="/" method="POST" enctype="multipart/form-data">
+                <input type="file" name="video" accept="video/*" required>
+                <br>
+                <button type="submit">
+                    🚀 Analyze Traffic
+                </button>
+            </form>
+            <p style="color: #94a3b8; margin-top: 15px; font-size: 0.9rem;">
+                Supported formats: MP4, AVI, MOV, MKV
+            </p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="cards">
+            <div class="card">
+                <div class="card-label">🚗 Total Vehicles</div>
+                <div class="metric-value" id="totalVehicles">0</div>
+            </div>
+            <div class="card">
+                <div class="card-label">🚦 Congestion Level</div>
+                <div class="metric-value" id="congestionLevel">N/A</div>
+            </div>
+            <div class="card">
+                <div class="card-label">⏱️ Signal Time</div>
+                <div class="metric-value" id="signalTime">0 sec</div>
+            </div>
+            <div class="card">
+                <div class="card-label">📊 Severity Score</div>
+                <div class="metric-value" id="severityScore">0</div>
+                <div class="severity-bar">
+                    <div class="severity-fill" id="severityFill"></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-label">⚡ Avg Speed</div>
+                <div class="metric-value" id="avgSpeed">0 km/h</div>
+            </div>
+            <div class="card">
+                <div class="card-label">🚥 Flow Rate</div>
+                <div class="metric-value" id="flowRate">0/min</div>
+            </div>
+        </div>
+
+        <!-- Recommendations Section -->
+        <div class="recommendations-section">
+            <h3>💡 AI Recommendations</h3>
+            <div id="recommendations" class="recommendations-list">
+                <div class="recommendation-item">⚠️ No data available. Upload a traffic video to begin analysis.</div>
+            </div>
+        </div>
+
+        <!-- Lane-wise Details -->
+        <div class="lane-details-section">
+            <h3>🛣️ Lane-wise Analysis</h3>
+            <div class="lane-cards" id="laneCards">
+                <!-- Dynamic lane cards will be inserted here -->
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts">
+            <div class="chart-box">
+                <h3>📊 Lane-wise Vehicle Distribution</h3>
+                <canvas id="lanePie"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h3>⚡ Average Speed per Lane</h3>
+                <canvas id="speedBar"></canvas>
+            </div>
+        </div>
+
+        <!-- Additional Charts -->
+        <div class="charts">
+            <div class="chart-box">
+                <h3>🔥 Congestion Score by Lane</h3>
+                <canvas id="congestionChart"></canvas>
+            </div>
+
+            <div class="chart-box">
+                <h3>📈 Speed Range Analysis</h3>
+                <canvas id="speedRangeChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Traffic Insights -->
+        <div class="insights-section">
+            <h3>🎯 Traffic Insights</h3>
+            <div class="insights-grid" id="insightsGrid">
+                <div class="insight-card">
+                    <div class="insight-icon">🎯</div>
+                    <div class="insight-text">
+                        <strong>Bottleneck Lane</strong>
+                        <span id="bottleneckLane">-</span>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">⏱️</div>
+                    <div class="insight-text">
+                        <strong>Analysis Duration</strong>
+                        <span id="videoDuration">0s</span>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">📊</div>
+                    <div class="insight-text">
+                        <strong>Traffic Density</strong>
+                        <span id="trafficDensity">-</span>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon">🚗</div>
+                    <div class="insight-text">
+                        <strong>Busiest Lane</strong>
+                        <span id="busiestLane">-</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>
+                🚦 <strong>TraffIQ</strong> &copy; 2026 - Smart Traffic Intelligence System
+            </p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">
+                Powered by YOLOv8 & AI Analytics | Developed with ❤️
+            </p>
+        </footer>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>🔄 Analyzing traffic data...</p>
+    </div>
+
+    <!-- Dashboard JavaScript -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
